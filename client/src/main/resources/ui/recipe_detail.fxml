@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="TOP_CENTER" spacing="10.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.scenes.RecipeDetailController">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+
+    <!-- Top Buttons -->
+    <HBox alignment="CENTER" spacing="10.0">
+        <Button onAction="#onBackClick" text="← Back to List" />
+        <Button onAction="#onCloneClick" style="-fx-background-color: #4CAF50; -fx-text-fill: white;" text="🔄 Clone Recipe" />
+        <Button fx:id="downloadButton" mnemonicParsing="false" onAction="#downloadTextfile" text="📂 Download" />
+        <Button fx:id="favoriteButton" mnemonicParsing="false" onAction="#favoriteRecipe" style="-fx-background-color: #edcf0c;" text="★ Favorite" />
+    </HBox>
+
+    <!-- Recipe Title + Edit button -->
+    <HBox alignment="CENTER" spacing="10.0">
+        <Label fx:id="titleLabel" text="Recipe Name" textAlignment="CENTER">
+            <font>
+                <Font name="System Bold" size="24.0" />
+            </font>
+        </Label>
+
+        <Button onAction="#onEditTitleClick" text="✎ Edit title" />
+
+        <VBox.margin>
+            <Insets bottom="10.0" />
+        </VBox.margin>
+    </HBox>
+
+    <Label fx:id="numberOfServingsLabel" text="Number of Servings: " textAlignment="CENTER" />
+   <HBox alignment="TOP_CENTER" prefHeight="27.0" prefWidth="380.0" spacing="20.0">
+      <children>
+          <Button fx:id="scaleButton" onAction="#onScaleRecipe" text="Scale Servings" />
+         <Button fx:id="editServingsButton" mnemonicParsing="false" onAction="#onEditServingsClick" text="Edit Servings" />
+      </children>
+   </HBox>
+   <Label fx:id="portionLabel" text="Portion Size (Factor): 1.0" />
+   <Button fx:id="portionButton" mnemonicParsing="false" onAction="#onChangePortionSize" text="Scale Portions" />
+
+    <!-- Ingredients -->
+    <Label text="Ingredients:">
+        <font>
+            <Font name="System Bold" size="16.0" />
+        </font>
+    </Label>
+    <ListView fx:id="recipeIngredientList" prefHeight="150.0" />
+
+    <Label text="Nutrition Info:" />
+    <HBox alignment="CENTER" spacing="20.0">
+        <VBox alignment="CENTER" spacing="5.0">
+            <Label text="Protein" />
+            <Label fx:id="proteinLabel" text="0 g" />
+        </VBox>
+        <VBox alignment="CENTER" spacing="5.0">
+            <Label text="Fat" />
+            <Label fx:id="fatLabel" text="0 g" />
+        </VBox>
+        <VBox alignment="CENTER" spacing="5.0">
+            <Label text="Carbohydrate" />
+            <Label fx:id="carbohydrateLabel" text="0 g" />
+        </VBox>
+
+        <VBox alignment="CENTER" spacing="5.0">
+            <Label text="Energy/100g" />
+            <Label fx:id="caloriesPer100gLabel" text="-" />
+        </VBox>
+    </HBox>
+
+    <!-- Add Ingredient Button -->
+    <Button fx:id="addIngredientButton" onAction="#onAddIngredient" text="Add Ingredient" />
+
+    <!-- Preparation Steps -->
+    <Label text="Preparation Steps:">
+        <font>
+            <Font name="System Bold" size="16.0" />
+        </font>
+    </Label>
+    <ListView fx:id="stepList" prefHeight="200.0" />
+    <HBox alignment="CENTER" spacing="10.0">
+        <Button onAction="#onAddStep" text="➕ Add Step" />
+        <Button onAction="#onDeleteStep" text="❌ Delete Step" />
+        <Button onAction="#onEditStep" text="✎ Edit Step" />
+    </HBox>
+</VBox>
